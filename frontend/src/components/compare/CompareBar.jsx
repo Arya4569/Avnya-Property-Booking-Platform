@@ -12,13 +12,13 @@ const CompareBar = ({ onOpenModal }) => {
   if (!items || items.length === 0) return null;
 
   return (
-    <div className="compare-bar-container shadow-2xl">
+    <aside className="compare-bar-container" aria-label="Selected properties comparison bar">
       <div className="compare-bar-content">
         <div className="compare-bar-left">
           <div className="compare-badge">
             <span className="material-symbols-outlined">compare_arrows</span>
             <span>
-              {t("compare")} ({items.length}/4)
+              {t("compare")} <strong>{items.length}/4</strong>
             </span>
           </div>
           <div className="compare-thumbnails">
@@ -28,12 +28,14 @@ const CompareBar = ({ onOpenModal }) => {
                   src={prop.images?.[0]?.url || "https://images.unsplash.com/photo-1564013799919-ab600027ffc6"}
                   alt={prop.propertyName}
                   className="compare-thumb-img"
+                  loading="lazy"
                 />
                 <button
                   type="button"
                   className="compare-remove-btn"
                   onClick={() => dispatch(compareActions.removeFromCompare(prop._id))}
-                  title="Remove"
+                  title="Remove property"
+                  aria-label={`Remove ${prop.propertyName} from comparison`}
                 >
                   <span className="material-symbols-outlined">close</span>
                 </button>
@@ -55,13 +57,14 @@ const CompareBar = ({ onOpenModal }) => {
             className="compare-action-btn"
             disabled={items.length < 2}
             onClick={onOpenModal}
+            title={items.length < 2 ? "Select at least 2 properties to compare" : "Open comparison modal"}
           >
             <span>{t("compareNow")}</span>
             <span className="material-symbols-outlined">arrow_forward</span>
           </button>
         </div>
       </div>
-    </div>
+    </aside>
   );
 };
 
