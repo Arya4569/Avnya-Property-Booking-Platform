@@ -17,7 +17,7 @@ const DiscoverySections = ({ allProperties }) => {
         .map((id) => allProperties.find((p) => p._id === id))
         .filter(Boolean)
         .slice(0, 6);
-    } catch (e) {
+    } catch {
       return [];
     }
   }, [allProperties]);

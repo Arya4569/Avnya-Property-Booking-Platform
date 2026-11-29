@@ -45,7 +45,7 @@ const Signup = () => {
       navigate("/");
       toast.success("User logged in successfully")
     }
-  },[isAuthenticated,errors,navigate])
+  },[isAuthenticated,errors,navigate,dispatch])
 
 
   return (

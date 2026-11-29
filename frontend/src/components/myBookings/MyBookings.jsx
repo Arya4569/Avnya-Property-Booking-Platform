@@ -4,8 +4,6 @@ import { useNavigate, Link } from "react-router-dom";
 import LoadingSpinner from "../LoadingSpinner";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchBookingDetails, fetchUserBookings } from "../../store/Booking/booking-action";
-import { axiosInstance } from "../../utils/axios";
-import toast from "react-hot-toast";
 import CancelBookingModal from "./CancelBookingModal";
 
 const MyBookings = () => {

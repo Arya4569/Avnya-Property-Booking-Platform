@@ -64,13 +64,17 @@ const EditProfile = () => {
     if (errors && errors.length > 0) {
       toast.error(errors);
       dispatch(userActions.clearErrors());
-    } else if (user) {
+    }
+  }, [errors, dispatch]);
+
+  useEffect(() => {
+    if (user) {
       form.setFieldValue("name", user.name);
       form.setFieldValue("phoneNumber", user.phoneNumber || "");
       form.setFieldValue("avatar", user.avatar?.url || "");
       setAvatarPreview(user.avatar?.url || "");
     }
-  }, [user]);
+  }, [user, form]);
 
   return (
     <Fragment>

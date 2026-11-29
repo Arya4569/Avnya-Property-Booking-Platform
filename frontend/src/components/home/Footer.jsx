@@ -20,11 +20,10 @@ import {
   CheckCircle2,
   X,
 } from "lucide-react";
-import avanyaLogo from "/assets/avanya-logo.svg";
 import "../../css/Footer.css";
 
 const Footer = () => {
-  const { currentLang, changeLanguage, t } = useTranslation();
+  const { currentLang, changeLanguage } = useTranslation();
   const [email, setEmail] = useState("");
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [showLangModal, setShowLangModal] = useState(false);

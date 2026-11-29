@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
 import { Navigate } from "react-router-dom";
 import { axiosInstance } from "../../utils/axios";
@@ -29,13 +29,9 @@ const AdminDashboard = () => {
   });
   const [showCouponModal, setShowCouponModal] = useState(false);
 
-  // Protect admin route
-  if (!user || user.role !== "admin") {
-    toast.error("Access denied. Admin privileges required.");
-    return <Navigate to="/" />;
-  }
+  const isAdmin = Boolean(user && user.role === "admin");
 
-  const fetchOverview = async () => {
+  const fetchOverview = useCallback(async () => {
     try {
       setLoading(true);
       const res = await axiosInstance.get("/v1/rent/admin/analytics");
@@ -43,13 +39,14 @@ const AdminDashboard = () => {
         setAnalytics(res.data.data);
       }
     } catch (err) {
+      console.error(err);
       toast.error("Failed to load admin analytics");
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  const fetchUsers = async () => {
+  const fetchUsers = useCallback(async () => {
     try {
       const res = await axiosInstance.get("/v1/rent/admin/users");
       if (res.data?.status === "success") {
@@ -58,9 +55,9 @@ const AdminDashboard = () => {
     } catch (err) {
       console.error(err);
     }
-  };
+  }, []);
 
-  const fetchProperties = async () => {
+  const fetchProperties = useCallback(async () => {
     try {
       const res = await axiosInstance.get("/v1/rent/listing");
       if (res.data) {
@@ -69,9 +66,9 @@ const AdminDashboard = () => {
     } catch (err) {
       console.error(err);
     }
-  };
+  }, []);
 
-  const fetchReports = async () => {
+  const fetchReports = useCallback(async () => {
     try {
       const res = await axiosInstance.get("/v1/rent/reports");
       if (res.data?.status === "success") {
@@ -80,9 +77,9 @@ const AdminDashboard = () => {
     } catch (err) {
       console.error(err);
     }
-  };
+  }, []);
 
-  const fetchCoupons = async () => {
+  const fetchCoupons = useCallback(async () => {
     try {
       const res = await axiosInstance.get("/v1/rent/coupons");
       if (res.data?.status === "success") {
@@ -91,15 +88,24 @@ const AdminDashboard = () => {
     } catch (err) {
       console.error(err);
     }
-  };
+  }, []);
 
   useEffect(() => {
+    if (!isAdmin) {
+      toast.error("Access denied. Admin privileges required.");
+      return;
+    }
     fetchOverview();
     fetchUsers();
     fetchProperties();
     fetchReports();
     fetchCoupons();
-  }, []);
+  }, [isAdmin, fetchOverview, fetchUsers, fetchProperties, fetchReports, fetchCoupons]);
+
+  // Protect admin route
+  if (!isAdmin) {
+    return <Navigate to="/" />;
+  }
 
   // Handlers for property verification
   const handleVerifyProperty = async (propertyId, status) => {
@@ -137,6 +143,7 @@ const AdminDashboard = () => {
         fetchReports();
       }
     } catch (err) {
+      console.error(err);
       toast.error("Failed to update report status");
     }
   };
@@ -173,6 +180,7 @@ const AdminDashboard = () => {
         fetchCoupons();
       }
     } catch (err) {
+      console.error(err);
       toast.error("Failed to toggle coupon");
     }
   };
@@ -186,6 +194,7 @@ const AdminDashboard = () => {
         fetchCoupons();
       }
     } catch (err) {
+      console.error(err);
       toast.error("Failed to delete coupon");
     }
   };

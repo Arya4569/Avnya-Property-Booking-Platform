@@ -26,12 +26,13 @@ const initialamenities = [
 ];
 
 const AmenitiesField = ({ form }) => {
+  const { Field } = form;
   return (
     <div className="perks-container">
       <h4 className="perks-header">Amenities</h4>
       <p className="form-paras">Select perks</p>
 
-      <form.Field name="amenities">
+      <Field name="amenities">
         {(field) => (
           <div className="perks row">
             {initialamenities.map((amenity) => (
@@ -70,7 +71,7 @@ const AmenitiesField = ({ form }) => {
             ))}
           </div>
         )}
-      </form.Field>
+      </Field>
     </div>
   );
 };

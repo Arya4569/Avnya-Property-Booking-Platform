@@ -27,7 +27,7 @@ export const toggleWishlistItem = (propertyId) => async (dispatch, getState) => 
       dispatch(wishlistActions.addItem(propertyId));
       await axiosInstance.post(`/v1/rent/wishlist/${propertyId}`);
     }
-  } catch (error) {
+  } catch {
     // Revert on failure by re-fetching
     dispatch(fetchWishlist());
   }

@@ -5,7 +5,7 @@ const initialItems = (() => {
   try {
     const saved = localStorage.getItem("avanya_compare") || localStorage.getItem("homelyhub_compare");
     return saved ? JSON.parse(saved) : [];
-  } catch (e) {
+  } catch {
     return [];
   }
 })();

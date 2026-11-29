@@ -11,11 +11,24 @@ dotenv.config({ path: ".env" });
 // publicKey  - can be seen by anyone
 // privateKey - secret, never on GitHub
 // urlEndpoint - our folder address on ImageKit
-let imagekit = new ImageKit({
-  publicKey: process.env.IMAGEKIT_PUBLICKEY,
-  privateKey: process.env.IMAGEKIT_PRIVATEKEY,
-  urlEndpoint: process.env.IMAGEKIT_URLENDPOINT,
-});
+const hasImageKitConfig =
+  process.env.IMAGEKIT_PUBLICKEY &&
+  process.env.IMAGEKIT_PRIVATEKEY &&
+  process.env.IMAGEKIT_URLENDPOINT;
+
+let imagekit = hasImageKitConfig
+  ? new ImageKit({
+      publicKey: process.env.IMAGEKIT_PUBLICKEY,
+      privateKey: process.env.IMAGEKIT_PRIVATEKEY,
+      urlEndpoint: process.env.IMAGEKIT_URLENDPOINT,
+    })
+  : {
+      upload: async () => {
+        throw new Error(
+          "ImageKit is not configured. Set IMAGEKIT_PUBLICKEY, IMAGEKIT_PRIVATEKEY, and IMAGEKIT_URLENDPOINT."
+        );
+      },
+    };
 
 
 // authController uses this as imagekit.upload(...)

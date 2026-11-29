@@ -247,4 +247,123 @@ const properties = [
       { name: "Washing Machine", icon: "local_laundry_service" },
     ],
     images: [
-  
+      { public_id: "hnj_1", url: "/assets/image3.jpeg" },
+      { public_id: "hnj_2", url: "/assets/image4.jpeg" },
+      { public_id: "hnj_3", url: "/assets/image5.jpeg" },
+      { public_id: "hnj_4", url: "/assets/property2.webp" },
+      { public_id: "hnj_5", url: "/assets/property3.webp" },
+      { public_id: "hnj_6", url: "/assets/property6.webp" },
+    ],
+    price: 2600,
+    address: {
+      area: "Hinjawadi Phase 2",
+      city: "pune",
+      state: "Maharashtra",
+      pincode: 411057,
+    },
+  },
+  {
+    propertyName: "Andheri West Designer Penthouse Suite",
+    description:
+      "Sleek luxury penthouse suite in vibrant Andheri West offering panoramic skyline views, a private terrace lounge, gourmet kitchen, and effortless access to studios, beaches, and nightlife.",
+    extraInfo: "Private terrace lounge, smart home controls, covered parking included.",
+    propertyType: "Flat",
+    roomType: "Entire Home",
+    maximumGuest: 4,
+    amenities: [
+      { name: "Wifi", icon: "wifi" },
+      { name: "Ac", icon: "ac_unit" },
+      { name: "Kitchen", icon: "kitchen" },
+      { name: "Tv", icon: "tv" },
+      { name: "Free Parking", icon: "local_parking" },
+      { name: "Washing Machine", icon: "local_laundry_service" },
+    ],
+    images: [
+      { public_id: "and_1", url: "/assets/property4.webp" },
+      { public_id: "and_2", url: "/assets/property5.webp" },
+      { public_id: "and_3", url: "/assets/image6.jpeg" },
+      { public_id: "and_4", url: "/assets/image7.jpeg" },
+      { public_id: "and_5", url: "/assets/image8.jpeg" },
+      { public_id: "and_6", url: "/assets/image1.jpeg" },
+    ],
+    price: 7200,
+    address: {
+      area: "Lokhandwala, Andheri West",
+      city: "mumbai",
+      state: "Maharashtra",
+      pincode: 400053,
+    },
+  },
+  {
+    propertyName: "Panchvati Heritage Courtyard Villa",
+    description:
+      "Peaceful heritage courtyard home near the sacred Godavari riverfront in Panchvati. Features traditional wooden veranda seating, serene garden courtyard, modern AC bedrooms, and warm home-cooked meals.",
+    extraInfo: "5 min walk to Ramkund, family friendly, traditional Maharashtrian breakfast.",
+    propertyType: "Villa",
+    roomType: "Entire Home",
+    maximumGuest: 6,
+    amenities: [
+      { name: "Wifi", icon: "wifi" },
+      { name: "Ac", icon: "ac_unit" },
+      { name: "Kitchen", icon: "kitchen" },
+      { name: "Free Parking", icon: "local_parking" },
+      { name: "Tv", icon: "tv" },
+      { name: "Breakfast", icon: "free_breakfast" },
+    ],
+    images: [
+      { public_id: "pan_1", url: "/assets/property6.webp" },
+      { public_id: "pan_2", url: "/assets/property7.webp" },
+      { public_id: "pan_3", url: "/assets/image2.jpeg" },
+      { public_id: "pan_4", url: "/assets/image4.jpeg" },
+      { public_id: "pan_5", url: "/assets/image5.jpeg" },
+      { public_id: "pan_6", url: "/assets/image8.jpeg" },
+    ],
+    price: 4200,
+    address: {
+      area: "Panchvati, Near Ramkund",
+      city: "nashik",
+      state: "Maharashtra",
+      pincode: 422003,
+    },
+  },
+];
+
+const seedDatabase = async () => {
+  try {
+    if (!process.env.MONGO_URI) {
+      throw new Error("MONGO_URI is not configured in environment variables");
+    }
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("Connected to MongoDB for seeding...");
+
+    let hostUser = await User.findOne({ email: "demohost@homelyhub.com" });
+    if (!hostUser) {
+      hostUser = await User.create({
+        name: "Avanya Demo Host",
+        email: "demohost@homelyhub.com",
+        password: "Password@123",
+        passwordConfirm: "Password@123",
+        phoneNumber: "9999999999",
+        role: "admin",
+        isHostVerified: "verified",
+      });
+      console.log("Created demo host user:", hostUser.email);
+    }
+
+    for (const prop of properties) {
+      const existing = await Property.findOne({ propertyName: prop.propertyName });
+      if (!existing) {
+        await Property.create({ ...prop, userId: hostUser._id });
+        console.log(`Seeded property: ${prop.propertyName}`);
+      }
+    }
+
+    console.log("Database seeding completed successfully!");
+    process.exit(0);
+  } catch (error) {
+    console.error("Database seeding failed:", error.message);
+    process.exit(1);
+  }
+};
+
+seedDatabase();

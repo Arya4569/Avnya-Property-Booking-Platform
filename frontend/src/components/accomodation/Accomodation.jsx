@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import "../../css/Accomodation.css";
 import "./HostTools.css";
 import ProgressSteps from "../ProgressSteps";
@@ -16,13 +16,13 @@ const Accomodation = () => {
 
   const { accomodation, loading } = useSelector((state) => state.accomodation);
 
-  const refreshAccommodations = () => {
+  const refreshAccommodations = useCallback(() => {
     dispatch(getAllAccomodation());
-  };
+  }, [dispatch]);
 
   useEffect(() => {
     refreshAccommodations();
-  }, [dispatch]);
+  }, [refreshAccommodations]);
 
   return (
     <>
