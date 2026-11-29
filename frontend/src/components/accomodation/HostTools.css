@@ -1,0 +1,36 @@
+.host-calendar-wrapper,
+.host-earnings-wrapper {
+  margin-top: 24px;
+}
+
+.host-tabs-bar {
+  display: flex;
+  gap: 12px;
+  border-bottom: 2px solid #e5e7eb;
+  margin-bottom: 24px;
+}
+
+.host-tab-btn {
+  background: none;
+  border: none;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s ease;
+}
+
+.host-tab-btn:hover {
+  color: #111827;
+}
+
+.host-tab-btn.active {
+  color: #059669;
+  border-bottom-color: #059669;
+}

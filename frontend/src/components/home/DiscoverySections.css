@@ -1,0 +1,55 @@
+.discovery-sections-wrapper {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.discovery-section {
+  position: relative;
+}
+
+.discovery-section.deals-highlight-section {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid #fde68a;
+}
+
+.discovery-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.discovery-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.discovery-title .header-icon {
+  font-size: 26px;
+  color: #059669;
+}
+
+.discovery-title .deals-fire {
+  color: #d97706;
+}
+
+.discovery-subtitle {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 4px 0 0 0;
+}
+
+.discovery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}

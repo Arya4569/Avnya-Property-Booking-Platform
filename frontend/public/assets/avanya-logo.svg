@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 160" fill="none">
+  <!-- Arch / Gateway mark — two curved pillars with a golden peak -->
+  <!-- Left pillar -->
+  <path d="M28 130 C28 130 24 90 38 68 C46 56 58 48 68 42 C60 60 54 78 54 100 L54 130 Z"
+        fill="#1a5c42"/>
+  <!-- Right pillar -->
+  <path d="M108 130 C108 130 112 90 98 68 C90 56 78 48 68 42 C76 60 82 78 82 100 L82 130 Z"
+        fill="#1a5c42"/>
+  <!-- Golden arch crown -->
+  <path d="M55 70 C55 50 65 34 68 28 C71 34 81 50 81 70 Z"
+        fill="#c9a84c"/>
+  <!-- Golden tip diamond -->
+  <polygon points="68,20 73,30 68,38 63,30" fill="#c9a84c"/>
+  <!-- Winding road / path inside arch -->
+  <path d="M68 130 C68 130 62 115 60 100 C58 88 62 78 68 70 C74 78 78 88 76 100 C74 115 68 130 68 130 Z"
+        fill="#0d3d2a"/>
+  <!-- Golden location pin -->
+  <circle cx="68" cy="62" r="8" fill="#c9a84c"/>
+  <circle cx="68" cy="62" r="4" fill="#fff"/>
+  <path d="M68 70 L65 78 L68 75 L71 78 Z" fill="#c9a84c"/>
+
+  <!-- AVANYA wordmark -->
+  <text x="125" y="112"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="68"
+        font-weight="700"
+        letter-spacing="-2"
+        fill="#1a5c42">AVANYA</text>
+
+  <!-- Tagline -->
+  <text x="127" y="138"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="16"
+        font-weight="400"
+        letter-spacing="1.5"
+        fill="#7a9e8a">Find your place. Begin your journey.</text>
+</svg>

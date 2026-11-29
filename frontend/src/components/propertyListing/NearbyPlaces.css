@@ -1,0 +1,92 @@
+.nearby-places-container {
+  background: #ffffff;
+  padding: 20px 0;
+}
+
+.nearby-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.nearby-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.nearby-item-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #f9fafb;
+  border-radius: 12px;
+  border: 1px solid #f3f4f6;
+  transition: all 0.15s ease;
+}
+
+.nearby-item-card:hover {
+  background: #f0fdf4;
+  border-color: #a7f3d0;
+  transform: translateY(-2px);
+}
+
+.nearby-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e5e7eb;
+  color: #4b5563;
+  flex-shrink: 0;
+}
+
+.nearby-icon-wrap.restaurant {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.nearby-icon-wrap.hospital {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.nearby-icon-wrap.store {
+  background: #e0e7ff;
+  color: #4f46e5;
+}
+
+.nearby-icon-wrap.transport {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.nearby-icon-wrap.attraction {
+  background: #fae8ff;
+  color: #a855f7;
+}
+
+.nearby-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.nearby-item-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f2937;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nearby-item-category {
+  font-size: 11px;
+  color: #6b7280;
+}

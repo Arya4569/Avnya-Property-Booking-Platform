@@ -1,0 +1,141 @@
+/* ============================================================
+   AVANYA — Design System
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  /* Primary palette — Exact match to reference screenshot */
+  --primary: #29634d;
+  --primary-hover: #1f4c3b;
+  --primary-dark: #16382b;
+  --primary-light: #edf5f1;
+  --mint: #f4faf6;
+
+  /* Accents */
+  --accent-gold: #E5A83B;
+  --accent-coral: #E76F61;
+
+  /* Backgrounds & surfaces */
+  --background: #FFFCF8;
+  --surface: #FFFFFF;
+  --surface-soft: #F8FAF9;
+
+  /* Text hierarchy */
+  --text-primary: #1F2D27;
+  --text-secondary: #34423B;
+  --text-muted: #6B756F;
+  --text-placeholder: #9AA49F;
+  --text-disabled: #B8C0BC;
+  --text-on-primary: #FFFFFF;
+
+  /* Borders */
+  --border: #E1E8E4;
+  --border-light: #E8EDE9;
+
+  /* Semantic */
+  --success: #2E7D5B;
+  --warning: #E5A83B;
+  --error: #D9534F;
+  --info: #4F7CAC;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(31, 45, 39, 0.05);
+  --shadow-sm: 0 2px 8px rgba(31, 45, 39, 0.06);
+  --shadow-md: 0 4px 16px rgba(31, 45, 39, 0.08);
+  --shadow-lg: 0 8px 32px rgba(31, 45, 39, 0.1);
+  --shadow-xl: 0 16px 48px rgba(31, 45, 39, 0.12);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-base: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.2s ease;
+  --transition-smooth: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Global resets */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  background-color: var(--background);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-family);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+input, select, textarea {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

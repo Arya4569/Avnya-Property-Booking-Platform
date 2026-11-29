@@ -1,0 +1,681 @@
+/* ============================================================
+   AVANYA — Luxury Professional Footer
+   ============================================================ */
+
+.avanya-footer {
+  background: radial-gradient(circle at 50% 0%, #13241c 0%, #0d1712 50%, #080e0b 100%);
+  color: #c4d1cb;
+  position: relative;
+  font-family: var(--font-family, 'Inter', sans-serif);
+  border-top: 1px solid rgba(41, 99, 77, 0.3);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+/* Subtle luxury top glowing line */
+.avanya-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(46, 125, 91, 0.8), rgba(229, 168, 59, 0.6), rgba(46, 125, 91, 0.8), transparent);
+  pointer-events: none;
+}
+
+.footer-container {
+  max-width: 82rem;
+  width: 92%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* ------------------------------------------------------------
+   1. Trust & Value Pillars Strip
+   ------------------------------------------------------------ */
+.footer-pillars-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  padding: 3rem 0 2.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.footer-pillar-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-md, 12px);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.25s ease;
+}
+
+.footer-pillar-card:hover {
+  background: rgba(41, 99, 77, 0.12);
+  border-color: rgba(41, 99, 77, 0.35);
+  transform: translateY(-2px);
+}
+
+.pillar-icon-box {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 10px;
+  background: rgba(41, 99, 77, 0.25);
+  color: #4ade80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+.pillar-text h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #f1f7f4;
+  margin: 0 0 0.25rem 0;
+  letter-spacing: -0.01em;
+}
+
+.pillar-text p {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: #8b9c94;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------
+   2. Newsletter / VIP Club Banner
+   ------------------------------------------------------------ */
+.footer-newsletter-wrap {
+  padding: 2.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.footer-newsletter-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  background: linear-gradient(135deg, rgba(41, 99, 77, 0.22) 0%, rgba(20, 36, 28, 0.6) 100%);
+  border: 1px solid rgba(41, 99, 77, 0.35);
+  border-radius: var(--radius-lg, 16px);
+  padding: 2.25rem 2.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-newsletter-card::after {
+  content: "";
+  position: absolute;
+  right: -5%;
+  top: -50%;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(229, 168, 59, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.newsletter-content {
+  max-width: 32rem;
+}
+
+.newsletter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full, 9999px);
+  background: rgba(229, 168, 59, 0.15);
+  color: var(--accent-gold, #e5a83b);
+  border: 1px solid rgba(229, 168, 59, 0.3);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+}
+
+.newsletter-content h3 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: -0.02em;
+}
+
+.newsletter-content p {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #a3b5ad;
+  margin: 0;
+}
+
+.newsletter-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  max-width: 26rem;
+  position: relative;
+  z-index: 2;
+}
+
+.newsletter-input-box {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.newsletter-input-box .input-icon {
+  position: absolute;
+  left: 1rem;
+  color: #6d8277;
+  pointer-events: none;
+}
+
+.newsletter-input {
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 2.85rem;
+  background: rgba(10, 18, 14, 0.75);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-full, 9999px);
+  color: #ffffff;
+  font-size: 0.875rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.newsletter-input::placeholder {
+  color: #6d8277;
+}
+
+.newsletter-input:focus {
+  border-color: #34d399;
+  background: rgba(10, 18, 14, 0.95);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
+}
+
+.newsletter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1.6rem;
+  background: linear-gradient(135deg, #2e7d5b 0%, #1f573f 100%);
+  color: #ffffff;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  border-radius: var(--radius-full, 9999px);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(46, 125, 91, 0.35);
+  transition: all 0.25s ease;
+}
+
+.newsletter-btn:hover {
+  background: linear-gradient(135deg, #359169 0%, #266b4d 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(46, 125, 91, 0.5);
+}
+
+/* ------------------------------------------------------------
+   3. Main 5-Column Navigation Section
+   ------------------------------------------------------------ */
+.footer-main-grid {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1.1fr 1fr 1.1fr;
+  gap: 3rem;
+  padding: 4rem 0 3.5rem;
+}
+
+/* Brand Column */
+.footer-brand-box {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Footer brand header link — now just a simple flex wrapper */
+.footer-brand-header {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  margin-bottom: 0.75rem;
+}
+
+/* Footer logo image */
+.footer-avanya-logo {
+  height: 56px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  display: block;
+  /* Invert to white-on-transparent for dark background */
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.footer-brand-header:hover .footer-avanya-logo {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+.footer-brand-tagline {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #4ade80;
+  margin: 0.25rem 0 0.85rem;
+  letter-spacing: -0.01em;
+}
+
+.footer-brand-desc {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: #92a49b;
+  margin: 0 0 1.5rem;
+  max-width: 21rem;
+}
+
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.footer-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #8fa097;
+  font-size: 0.8125rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-contact-item:hover {
+  color: #34d399;
+}
+
+.footer-contact-item svg {
+  color: #2e7d5b;
+}
+
+.footer-social-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.footer-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #a3b5ad;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.footer-social-btn:hover {
+  background: #2e7d5b;
+  color: #ffffff;
+  border-color: #4ade80;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(46, 125, 91, 0.4);
+}
+
+/* Nav Columns */
+.footer-nav-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-nav-heading {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  margin: 0 0 1.25rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-nav-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  max-width: 2.5rem;
+}
+
+.footer-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-nav-item a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: #92a49b;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.footer-nav-item a:hover {
+  color: #34d399;
+  transform: translateX(4px);
+}
+
+.nav-tag-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.nav-tag-badge.ai {
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.25) 0%, rgba(59, 130, 246, 0.25) 100%);
+  color: #c084fc;
+  border: 1px solid rgba(192, 132, 252, 0.35);
+}
+
+.nav-tag-badge.new {
+  background: rgba(46, 125, 91, 0.25);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+.nav-tag-badge.popular {
+  background: rgba(229, 168, 59, 0.2);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+/* ------------------------------------------------------------
+   4. Trust Badges & Payment Methods Row
+   ------------------------------------------------------------ */
+.footer-trust-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.trust-row-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #a3b5ad;
+}
+
+.trust-pill svg {
+  color: #34d399;
+}
+
+.trust-row-payments {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.payment-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6d8277;
+  font-weight: 700;
+  margin-right: 0.25rem;
+}
+
+.payment-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  letter-spacing: 0.02em;
+}
+
+/* ------------------------------------------------------------
+   5. Bottom Legal & Localization Bar
+   ------------------------------------------------------------ */
+.footer-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding: 1.75rem 0 2.5rem;
+}
+
+.footer-copyright {
+  font-size: 0.8125rem;
+  color: #73877e;
+  margin: 0;
+}
+
+.footer-legal-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.footer-legal-links li a {
+  font-size: 0.8125rem;
+  color: #73877e;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-legal-links li a:hover {
+  color: #34d399;
+}
+
+.footer-locale-switches {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.locale-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full, 9999px);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.locale-btn:hover {
+  background: rgba(41, 99, 77, 0.25);
+  border-color: #34d399;
+  color: #ffffff;
+}
+
+/* Language selector dropdown modal */
+.language-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.language-modal {
+  background: #111e18;
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  border-radius: 16px;
+  padding: 1.75rem;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+}
+
+.language-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 0.75rem;
+}
+
+.language-modal-header h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  color: #f1f7f4;
+}
+
+.language-modal-close {
+  background: none;
+  border: none;
+  color: #8fa097;
+  cursor: pointer;
+  font-size: 1.25rem;
+  padding: 0.25rem;
+}
+
+.language-modal-close:hover {
+  color: #ffffff;
+}
+
+.language-options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.language-opt-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.language-opt-btn:hover,
+.language-opt-btn.active {
+  background: rgba(46, 125, 91, 0.25);
+  border-color: #34d399;
+  color: #ffffff;
+}
+
+/* ------------------------------------------------------------
+   Responsive Breakpoints
+   ------------------------------------------------------------ */
+@media (max-width: 1100px) {
+  .footer-pillars-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-main-grid {
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-newsletter-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.75rem;
+  }
+
+  .newsletter-form {
+    width: 100%;
+    max-width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .newsletter-btn {
+    justify-content: center;
+  }
+
+  .footer-pillars-strip {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 2rem 0;
+  }
+
+  .footer-main-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2.5rem 0;
+  }
+
+  .footer-trust-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 5.5rem; /* Extra padding for mobile bottom bar and floating buttons */
+  }
+}
