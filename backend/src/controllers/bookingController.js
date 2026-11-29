@@ -1,3 +1,4 @@
+import Stripe from "stripe";
 import { Property } from "../Models/propertyModel.js";
 import { Booking } from "../Models/bookingModel.js";
 import { Coupon } from "../Models/couponModel.js";
@@ -9,6 +10,25 @@ import {
   hostBookingNotificationMailGenContent,
   bookingCancellationMailGenContent,
 } from "../utils/mail.js";
+
+const getStripeClient = () => {
+  const secretKey = process.env.STRIPE_SECRET_KEY;
+  if (!secretKey || secretKey.includes("your_stripe")) return null;
+  return new Stripe(secretKey);
+};
+
+// GET /api/v1/rent/user/booking/stripe-config
+const getStripeConfig = (req, res) => {
+  const publishableKey = process.env.STRIPE_PUBLISHABLE_KEY || "";
+  const hasSecret = Boolean(
+    process.env.STRIPE_SECRET_KEY && !process.env.STRIPE_SECRET_KEY.includes("your_stripe")
+  );
+  res.json({
+    success: true,
+    stripeEnabled: Boolean(hasSecret && publishableKey.startsWith("pk_")),
+    publishableKey: publishableKey.startsWith("pk_") ? publishableKey : "",
+  });
+};
 
 // Helper: Calculate itemized price breakdown server-side
 const calculatePriceBreakdown = async (property, nights, couponCode) => {
@@ -122,11 +142,41 @@ const createOrder = async (req, res) => {
     }
 
     const breakdown = await calculatePriceBreakdown(property, nights, couponCode);
-    const orderId = "order_" + Date.now();
+    const stripe = getStripeClient();
+
+    let orderId = "order_" + Date.now();
+    let clientSecret = null;
+    let paymentIntentId = null;
+    let stripeEnabled = false;
+
+    if (stripe) {
+      const amountInPaise = Math.max(5000, Math.round(breakdown.finalAmount * 100));
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: amountInPaise,
+        currency: process.env.STRIPE_CURRENCY || "inr",
+        automatic_payment_methods: { enabled: true, allow_redirects: "never" },
+        description: `AVANYA Stay: ${property.propertyName} (${nights} night${nights > 1 ? "s" : ""})`,
+        metadata: {
+          propertyId: String(propertyId),
+          userId: String(req.user._id),
+          fromDate: String(fromDate),
+          toDate: String(toDate),
+          guests: String(guests),
+          couponCode: breakdown.appliedCoupon ? breakdown.appliedCoupon.code : "",
+        },
+      });
+      orderId = paymentIntent.id;
+      paymentIntentId = paymentIntent.id;
+      clientSecret = paymentIntent.client_secret;
+      stripeEnabled = true;
+    }
 
     res.json({
       success: true,
       message: "Order created successfully",
+      stripeEnabled,
+      clientSecret,
+      paymentIntentId,
       orderId,
       amount: breakdown.finalAmount,
       propertyId,
@@ -156,7 +206,7 @@ const createOrder = async (req, res) => {
 // POST /api/v1/rent/user/booking/verify-payment
 const verifyPayment = async (req, res) => {
   try {
-    const { orderId, bookingDetails, couponCode } = req.body;
+    const { orderId, paymentIntentId, bookingDetails, couponCode } = req.body;
 
     if (!orderId || !bookingDetails || !bookingDetails.propertyId) {
       return res.status(400).json({
@@ -207,7 +257,41 @@ const verifyPayment = async (req, res) => {
       couponCode || bookingDetails.couponCode
     );
 
-    const paymentId = "pay_" + Date.now();
+    const stripe = getStripeClient();
+    let verifiedPaymentId = "pay_" + Date.now();
+
+    if (stripe) {
+      const piId =
+        paymentIntentId ||
+        (typeof orderId === "string" && orderId.startsWith("pi_") ? orderId : null);
+
+      if (!piId) {
+        return res.status(400).json({
+          success: false,
+          message: "Stripe PaymentIntent ID is required for verification",
+        });
+      }
+
+      const paymentIntent = await stripe.paymentIntents.retrieve(piId);
+      if (paymentIntent.status !== "succeeded") {
+        return res.status(400).json({
+          success: false,
+          message: `Stripe payment not completed (status: ${paymentIntent.status})`,
+        });
+      }
+
+      const expectedPaise = Math.max(5000, Math.round(breakdown.finalAmount * 100));
+      if (paymentIntent.amount < expectedPaise) {
+        return res.status(400).json({
+          success: false,
+          message: "Payment amount mismatch detected",
+        });
+      }
+
+      verifiedPaymentId = paymentIntent.id;
+    }
+
+    const paymentId = verifiedPaymentId;
     const invoiceNumber = `HH-INV-${Date.now().toString().slice(-6)}-${Math.floor(
       1000 + Math.random() * 9000
     )}`;
@@ -519,6 +603,7 @@ const cancelBooking = async (req, res) => {
 };
 
 export {
+  getStripeConfig,
   getBookingDetails,
   getUserBookings,
   createOrder,

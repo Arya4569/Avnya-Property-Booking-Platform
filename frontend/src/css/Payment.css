@@ -134,7 +134,7 @@
   }
 }
 .gateway-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #29634d 0%, #16382b 100%);
   color: white;
   padding: 1.5rem;
   display: flex;
@@ -346,4 +346,124 @@
     margin: 0.5rem -1rem -1rem -1rem;
     padding: 0.8rem 1rem;
   }
+}
+
+/* Stripe Card Checkout Form */
+.stripe-card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stripe-mode-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.stripe-mode-banner.live {
+  background: #edf5f1;
+  color: #29634d;
+  border: 1px solid rgba(41, 99, 77, 0.2);
+}
+
+.stripe-mode-banner.sandbox {
+  background: #f5f3ff;
+  color: #5b21b6;
+  border: 1px solid rgba(99, 91, 255, 0.25);
+}
+
+.stripe-test-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.stripe-chip-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.stripe-chip-btn.success {
+  background: #edf5f1;
+  color: #29634d;
+}
+
+.stripe-chip-btn.danger {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.stripe-chip-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.stripe-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.stripe-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #34423b;
+}
+
+.stripe-input,
+.stripe-card-element-box {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border: 1.5px solid #d1dbd5;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  color: #1f2d27;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stripe-input:focus,
+.stripe-card-element-box:focus-within {
+  border-color: #29634d;
+  box-shadow: 0 0 0 3px rgba(41, 99, 77, 0.12);
+}
+
+.stripe-split-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.stripe-brand-pill {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #635bff;
+  background: #eef2ff;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+}
+
+.stripe-error-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 500;
 }

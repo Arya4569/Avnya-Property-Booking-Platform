@@ -13,6 +13,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { axiosInstance } from "../../utils/axios";
 import { useTranslation } from "../../utils/LanguageContext";
+import StripeCheckoutModal from "./StripeCheckoutModal";
 import toast from "react-hot-toast";
 
 const Payment = () => {
@@ -20,12 +21,17 @@ const Payment = () => {
   const navigate = useNavigate();
   const { propertyId } = useParams();
   const [showPaymentGateway, setShowPaymentGateway] = useState(false);
+  const [stripePublishableKey, setStripePublishableKey] = useState(
+    import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY || ""
+  );
   const { t } = useTranslation();
 
   // Coupon state
   const [couponCode, setCouponCode] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState(null);
   const [validatingCoupon, setValidatingCoupon] = useState(false);
+
+  const { user } = useSelector((state) => state.user);
 
   const {
     checkinDate,
@@ -45,6 +51,22 @@ const Payment = () => {
       navigate(`/propertylist/${propertyId}`);
     }
   }, [checkinDate, checkoutDate, navigate, propertyId]);
+
+  useEffect(() => {
+    if (stripePublishableKey) return;
+    let active = true;
+    axiosInstance
+      .get("/v1/rent/user/booking/stripe-config")
+      .then((res) => {
+        if (active && res.data?.publishableKey) {
+          setStripePublishableKey(res.data.publishableKey);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [stripePublishableKey]);
 
   // Pricing calculations
   const baseRate = totalPrice || 0;
@@ -104,11 +126,12 @@ const Payment = () => {
     }
   };
 
-  const handleConfirmPayment = async () => {
+  const handleConfirmPayment = async (paymentIntentId) => {
     try {
       await dispatch(
         verifyPayment({
           orderId: orderData.orderId,
+          paymentIntentId,
           bookingDetails: {
             propertyId,
             fromDate: checkinDate,
@@ -119,11 +142,12 @@ const Payment = () => {
         })
       );
 
-      toast.success("🎉 Payment Successful! Booking Confirmed!");
+      toast.success("🎉 Stripe Payment Successful! Booking Confirmed!");
       dispatch(paymentActions.resetPayment());
       navigate("/user/mybookings");
-    } catch {
-      toast.error("Payment failed!");
+    } catch (err) {
+      toast.error(err?.message || "Payment verification failed!");
+      throw err;
     }
   };
 
@@ -146,91 +170,22 @@ const Payment = () => {
   if (showPaymentGateway && orderData) {
     const displayAmount = orderData.amount || finalPayable;
     return (
-      <div className="payment-gateway-overlay">
-        <div className="payment-gateway-modal">
-          <div className="gateway-header">
-            <div className="gateway-logo">
-              <h2>AVANYA Secure Pay</h2>
-              <span>Order #{orderData.orderId}</span>
-            </div>
-            <div className="secure-badge">
-              <span className="material-symbols-outlined">lock</span>
-              <span>256-bit Encrypted</span>
-            </div>
-          </div>
-
-          <div className="gateway-content">
-            <div className="merchant-info">
-              <h3>
-                Pay <strong>₹{displayAmount.toLocaleString("en-IN")}</strong> for stay at <strong>{propertyName}</strong>
-              </h3>
-            </div>
-
-            <div className="payment-summary">
-              <div className="summary-item">
-                <span>Check-in:</span>
-                <strong>{checkinDate}</strong>
-              </div>
-              <div className="summary-item">
-                <span>Check-out:</span>
-                <strong>{checkoutDate}</strong>
-              </div>
-              <div className="summary-item">
-                <span>Duration & Guests:</span>
-                <strong>{nights} night{nights > 1 ? "s" : ""}, {guests} guest{guests > 1 ? "s" : ""}</strong>
-              </div>
-              {appliedCoupon && (
-                <div className="summary-item" style={{ color: "#059669" }}>
-                  <span>Coupon ({appliedCoupon.code}):</span>
-                  <strong>-₹{appliedCoupon.discountAmount?.toLocaleString("en-IN")}</strong>
-                </div>
-              )}
-              <div className="summary-item total-amount">
-                <span>Total Amount:</span>
-                <span className="total-price">₹{displayAmount.toLocaleString("en-IN")}</span>
-              </div>
-            </div>
-
-            {error && <div className="error-message">{error}</div>}
-
-            <div className="gateway-actions">
-              <button
-                type="button"
-                onClick={handleCancelPayment}
-                className="cancel-btn"
-                disabled={loading}
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={handleConfirmPayment}
-                className="confirm-btn"
-                disabled={loading}
-              >
-                {loading ? (
-                  <>
-                    <span className="spinner"></span>
-                    Verifying Payment...
-                  </>
-                ) : (
-                  <>
-                    <span className="material-symbols-outlined">verified</span>
-                    Confirm & Pay ₹{displayAmount.toLocaleString("en-IN")}
-                  </>
-                )}
-              </button>
-            </div>
-
-            <div className="security-info">
-              <p>
-                <span className="material-symbols-outlined">verified_user</span>
-                Simulated secure gateway for AVANYA sandbox test environment.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <StripeCheckoutModal
+        orderData={orderData}
+        displayAmount={displayAmount}
+        propertyName={propertyName}
+        checkinDate={checkinDate}
+        checkoutDate={checkoutDate}
+        nights={nights}
+        guests={guests}
+        appliedCoupon={appliedCoupon}
+        user={user}
+        publishableKey={stripePublishableKey}
+        loading={loading}
+        error={error}
+        onCancel={handleCancelPayment}
+        onPaymentSuccess={handleConfirmPayment}
+      />
     );
   }
 

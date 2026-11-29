@@ -574,6 +574,15 @@ export const demoAdapter = async (config) => {
   }
 
   // 4. Booking & Checkout Flow
+  if (method === "get" && url === "/v1/rent/user/booking/stripe-config") {
+    const pk = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY || "";
+    return makeResponse(config, {
+      success: true,
+      stripeEnabled: false,
+      publishableKey: pk.startsWith("pk_") ? pk : "",
+    });
+  }
+
   if (method === "post" && url === "/v1/rent/user/booking/create-order") {
     const prop = getAllDemoPropertiesList().find((p) => p._id === body.propertyId);
     if (!prop) return makeError(config, "Property not found", 404);
@@ -615,6 +624,7 @@ export const demoAdapter = async (config) => {
       if (!couponRes.error) discount = couponRes.discountAmount;
     }
     const finalAmount = Math.max(0, subtotal - discount);
+    const paymentId = body.paymentIntentId || `pi_${Date.now().toString().slice(-10)}`;
 
     const newBooking = {
       _id: `bkg_demo_${Date.now()}`,
@@ -631,7 +641,7 @@ export const demoAdapter = async (config) => {
       taxes,
       discount,
       status: "confirmed",
-      paymentId: `PAY_${Date.now().toString().slice(-6)}`,
+      paymentId,
       invoiceNumber: `AVN-${Date.now().toString().slice(-6)}`,
       createdAt: new Date().toISOString(),
     };

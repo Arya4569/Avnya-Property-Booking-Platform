@@ -22,6 +22,7 @@
     "mongoose": "^8.6.2",
     "nodemailer": "^6.9.15",
     "slugify": "^1.6.6",
+    "stripe": "^23.2.0",
     "validator": "^13.12.0"
   }
 }

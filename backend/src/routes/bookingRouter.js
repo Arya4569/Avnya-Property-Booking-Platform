@@ -2,11 +2,12 @@ import express from "express";
 const bookingRouter = express.Router();
 
 import {
-    getBookingDetails, getUserBookings, createOrder, verifyPayment, cancelBooking
+    getStripeConfig, getBookingDetails, getUserBookings, createOrder, verifyPayment, cancelBooking
 } from "../controllers/bookingController.js"
 
 import { protect } from "../controllers/authController.js"
 
+bookingRouter.get("/stripe-config", getStripeConfig);
 bookingRouter.get("/", protect, getUserBookings);
 bookingRouter.get("/:bookingId", protect, getBookingDetails);
 bookingRouter.post("/create-order", protect, createOrder);
