@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import PropTypes from "prop-types";
 import "../../css/Modal.css";
 import gsap from "gsap";
+import { assetUrl } from "../../utils/assetUrl";
 
 const Modal = ({ images, onClose }) => {
   const modalRef = useRef(null);
@@ -28,7 +29,7 @@ const Modal = ({ images, onClose }) => {
         </button>
         <div className="modal-images-container">
           {images.map((image, index) => (
-            <img key={index} src={image.url} alt={`Image ${index + 1}`} />
+            <img key={index} src={assetUrl(image.url)} alt={`Image ${index + 1}`} />
           ))}
         </div>
       </div>

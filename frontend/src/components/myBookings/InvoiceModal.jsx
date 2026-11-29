@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
 import "./Invoice.css";
+import { assetUrl } from "../../utils/assetUrl";
 
 const InvoiceModal = ({ isOpen, onClose, booking, user }) => {
   const invoiceRef = useRef(null);
@@ -56,7 +57,7 @@ const InvoiceModal = ({ isOpen, onClose, booking, user }) => {
           <div className="invoice-brand-row">
             <div className="invoice-logo-group">
               <img
-                src="/assets/avanya-logo.svg"
+                src={assetUrl("/assets/avanya-logo.svg")}
                 alt="AVANYA"
                 style={{ height: "52px", width: "auto", objectFit: "contain", display: "block" }}
               />

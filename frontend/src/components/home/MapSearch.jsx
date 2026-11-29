@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo } from "react";
+import { assetUrl } from "../../utils/assetUrl";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -106,7 +107,7 @@ const MapSearch = ({ properties, activePropertyId, onSelectProperty }) => {
         {markers.map((m) => {
           const isSelected = activePropertyId === m.id;
           const p = m.property;
-          const imgUrl = p.images?.[0]?.url || "/assets/image1.jpeg";
+          const imgUrl = assetUrl(p.images?.[0]?.url || "/assets/image1.jpeg");
 
           return (
             <Marker

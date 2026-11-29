@@ -193,7 +193,7 @@
   position: relative;
   width: 100%;
   min-height: 520px;
-  background-image: url('/assets/hero_bg_villa.jpg');
+  background-color: #1f4c3b;
   background-size: cover;
   background-position: center center;
   display: flex;

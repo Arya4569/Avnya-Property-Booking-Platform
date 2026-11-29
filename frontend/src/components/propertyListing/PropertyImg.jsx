@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Modal from "./Modal";
+import { assetUrl } from "../../utils/assetUrl";
 
 const PropertyImg = ({ images = [] }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -8,7 +9,7 @@ const PropertyImg = ({ images = [] }) => {
     return (
       <div className="property-img-container">
         <img
-          src="/assets/image1.jpeg"
+          src={assetUrl("/assets/image1.jpeg")}
           alt="Property"
           className="images"
           style={{ width: "100%", borderRadius: "12px", height: "380px", objectFit: "cover" }}
@@ -17,7 +18,7 @@ const PropertyImg = ({ images = [] }) => {
     );
   }
 
-  const mainImage = images[0]?.url || "/assets/image1.jpeg";
+  const mainImage = assetUrl(images[0]?.url || "/assets/image1.jpeg");
   const displayImages = images.slice(1, 5);
 
   return (
@@ -39,7 +40,7 @@ const PropertyImg = ({ images = [] }) => {
           <div key={index} className="img-item">
             <img
               className="images"
-              src={image.url || "/assets/image1.jpeg"}
+              src={assetUrl(image.url || "/assets/image1.jpeg")}
               alt={`Property ${index + 2}`}
             />
           </div>

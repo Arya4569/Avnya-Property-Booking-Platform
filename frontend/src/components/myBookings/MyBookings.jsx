@@ -5,6 +5,7 @@ import LoadingSpinner from "../LoadingSpinner";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchBookingDetails, fetchUserBookings } from "../../store/Booking/booking-action";
 import CancelBookingModal from "./CancelBookingModal";
+import { assetUrl } from "../../utils/assetUrl";
 
 const MyBookings = () => {
   const navigate = useNavigate();
@@ -111,7 +112,7 @@ const MyBookings = () => {
           <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
             {filteredBookings.map((booking) => {
               const prop = booking.property || {};
-              const imgUrl = prop.images?.[0]?.url || "/assets/image1.jpeg";
+              const imgUrl = assetUrl(prop.images?.[0]?.url || "/assets/image1.jpeg");
               const isCancelled = booking.status === "cancelled";
 
               return (

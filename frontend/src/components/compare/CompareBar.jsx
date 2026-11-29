@@ -2,6 +2,7 @@ import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { compareActions } from "../../store/Compare/compare-slice";
 import { useTranslation } from "../../utils/LanguageContext";
+import { assetUrl } from "../../utils/assetUrl";
 import "./Compare.css";
 
 const CompareBar = ({ onOpenModal }) => {
@@ -25,7 +26,7 @@ const CompareBar = ({ onOpenModal }) => {
             {items.map((prop) => (
               <div key={prop._id} className="compare-thumb-wrapper" title={prop.propertyName}>
                 <img
-                  src={prop.images?.[0]?.url || "https://images.unsplash.com/photo-1564013799919-ab600027ffc6"}
+                  src={assetUrl(prop.images?.[0]?.url) || "https://images.unsplash.com/photo-1564013799919-ab600027ffc6"}
                   alt={prop.propertyName}
                   className="compare-thumb-img"
                   loading="lazy"

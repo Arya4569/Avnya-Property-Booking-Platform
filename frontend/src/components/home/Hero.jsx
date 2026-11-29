@@ -3,6 +3,7 @@ import { useDispatch } from "react-redux";
 import { propertyAction } from "../../store/Property/property-slice";
 import { getAllProperties } from "../../store/Property/property-action";
 import Search from "./Search";
+import { assetUrl } from "../../utils/assetUrl";
 
 const Hero = () => {
   const dispatch = useDispatch();
@@ -17,7 +18,10 @@ const Hero = () => {
   };
 
   return (
-    <section className="hero-section">
+    <section
+      className="hero-section"
+      style={{ backgroundImage: `url(${assetUrl("/assets/hero_bg_villa.jpg")})` }}
+    >
       <div className="hero-bg-overlay" />
 
       <div className="hero-content">

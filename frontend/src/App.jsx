@@ -1,10 +1,14 @@
 import "./App.css";
 import {
-  BrowserRouter as Router,
+  BrowserRouter,
+  HashRouter,
   Routes,
   Route,
   Navigate,
 } from "react-router-dom";
+
+const Router =
+  import.meta.env.VITE_USE_HASH_ROUTER === "true" ? HashRouter : BrowserRouter;
 
 import PropertyList from "./components/home/PropertyList";
 import PropertyListing from "./components/propertyListing/PropertyListing";

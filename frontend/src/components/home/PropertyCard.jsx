@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { toggleWishlistItem } from "../../store/Wishlist/wishlist-action";
 import { compareActions } from "../../store/Compare/compare-slice";
 import { useTranslation } from "../../utils/LanguageContext";
+import { assetUrl } from "../../utils/assetUrl";
 
 const PropertyCard = ({
   id,
@@ -58,7 +59,7 @@ const PropertyCard = ({
   };
 
   const formattedLocation = [area, city, stateName].filter(Boolean).join(", ");
-  const fallbackImage = image || "/assets/image1.jpeg";
+  const fallbackImage = assetUrl(image || "/assets/image1.jpeg");
   const displayRating = rating > 0 ? rating.toFixed(1) : null;
 
   // Price transparency breakdown calculation
@@ -76,7 +77,7 @@ const PropertyCard = ({
               className="property-img"
               loading="lazy"
               onError={(e) => {
-                e.target.src = "/assets/image1.jpeg";
+                e.target.src = assetUrl("/assets/image1.jpeg");
               }}
             />
 

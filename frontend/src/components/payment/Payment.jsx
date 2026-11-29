@@ -129,6 +129,7 @@ const Payment = () => {
 
   const handleCancelPayment = () => {
     toast.error("Payment Cancelled");
+    dispatch(paymentActions.resetPayment());
     setShowPaymentGateway(false);
   };
 

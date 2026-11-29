@@ -1,3 +1,5 @@
+import { assetUrl } from "../utils/assetUrl";
+
 /**
  STATIC PLACEHOLDER DATA
  
@@ -19,7 +21,7 @@ const PROPERTY_IMAGES = [
   "/assets/property5.webp",
   "/assets/property6.webp",
   "/assets/property7.webp",
-];
+].map(assetUrl);
 
 // Six distinct photos per property, stable across reloads.
 const propertyImages = (propertyNo) =>
@@ -35,7 +37,7 @@ export const STATIC_USER = {
   name: "John Doe",
   email: "johndoe@example.com",
   phoneNumber: "9876543210",
-  avatar: { url: "/assets/avatar.png" },
+  avatar: { url: assetUrl("/assets/avatar.png") },
   createdAt: "2024-01-15T10:30:00.000Z",
 };
 

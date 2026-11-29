@@ -8,6 +8,7 @@ import { getAllProperties } from "../../store/Property/property-action";
 import LanguageSelector from "../common/LanguageSelector";
 import NotificationDropdown from "../notifications/NotificationDropdown";
 import { useTranslation } from "../../utils/LanguageContext";
+import { assetUrl } from "../../utils/assetUrl";
 
 
 const Header = () => {
@@ -54,7 +55,7 @@ const Header = () => {
       <div className="header-left">
         <Link to="/" onClick={refreshFunction} className="logo-link">
           <img
-            src="/assets/avanya-logo.svg"
+            src={assetUrl("/assets/avanya-logo.svg")}
             alt="AVANYA — Find Your Perfect Stay"
             className="navbar-avanya-logo"
           />

@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { compareActions } from "../../store/Compare/compare-slice";
 import { useTranslation } from "../../utils/LanguageContext";
+import { assetUrl } from "../../utils/assetUrl";
 import "./Compare.css";
 
 const amenitiesToCheck = [
@@ -96,7 +97,7 @@ const CompareModal = ({ isOpen, onClose }) => {
                           <div className="prop-header-img-wrapper">
                             <img
                               src={
-                                prop.images?.[0]?.url ||
+                                assetUrl(prop.images?.[0]?.url) ||
                                 "https://images.unsplash.com/photo-1564013799919-ab600027ffc6"
                               }
                               alt={prop.propertyName}

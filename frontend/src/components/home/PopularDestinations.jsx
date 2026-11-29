@@ -2,42 +2,43 @@ import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { propertyAction } from "../../store/Property/property-slice";
 import { getAllProperties } from "../../store/Property/property-action";
+import { assetUrl } from "../../utils/assetUrl";
 
 const DESTINATIONS = [
   {
     name: "Pune",
     subtitle: "Cultural & IT Hub",
-    image: "/assets/image1.jpeg",
+    image: assetUrl("/assets/image1.jpeg"),
     badge: "Popular",
   },
   {
     name: "Mumbai",
     subtitle: "Coastal City & Skylines",
-    image: "/assets/property3.webp",
+    image: assetUrl("/assets/property3.webp"),
     badge: "Trending",
   },
   {
     name: "Goa",
     subtitle: "Sun, Sand & Beachfronts",
-    image: "/assets/property5.webp",
+    image: assetUrl("/assets/property5.webp"),
     badge: "Top Choice",
   },
   {
     name: "Bengaluru",
     subtitle: "Garden City & Tech Corridors",
-    image: "/assets/property7.webp",
+    image: assetUrl("/assets/property7.webp"),
     badge: "Favorite",
   },
   {
     name: "Hyderabad",
     subtitle: "Heritage Forts & Royal Cuisine",
-    image: "/assets/image5.jpeg",
+    image: assetUrl("/assets/image5.jpeg"),
     badge: "Culture",
   },
   {
     name: "Nashik",
     subtitle: "Vineyards & Peaceful Hills",
-    image: "/assets/image8.jpeg",
+    image: assetUrl("/assets/image8.jpeg"),
     badge: "Relax",
   },
 ];

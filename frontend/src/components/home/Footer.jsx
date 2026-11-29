@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../../utils/LanguageContext";
+import { assetUrl } from "../../utils/assetUrl";
 import toast from "react-hot-toast";
 import {
   ShieldCheck,
@@ -139,7 +140,7 @@ const Footer = () => {
           <div className="footer-brand-box">
             <Link to="/" className="footer-brand-header">
               <img
-                src="/assets/avanya-logo.svg"
+                src={assetUrl("/assets/avanya-logo.svg")}
                 alt="AVANYA"
                 className="footer-avanya-logo"
               />
